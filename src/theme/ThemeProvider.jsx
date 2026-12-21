@@ -22,6 +22,7 @@ export default function ThemeProvider({ children }) {
   }, [ready, theme]);
   const setTheme = (next) => {
     const value = normalizeTheme(next);
+    document.documentElement.dataset.theme = value;
     setThemeState(value);
     try { saveThemePreference(window.localStorage, value); } catch { /* Optional storage. */ }
   };

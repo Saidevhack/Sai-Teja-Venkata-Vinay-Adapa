@@ -25,8 +25,8 @@ function routePoint(points, progress) {
 
 export const REQUEST_DURATION = 2200;
 export const RESPONSES = [
-  ["I found three patterns.", "The strongest is rising."],
-  ["The trend is rising.", "Two outliers stand out."],
+  ["Hey! I'm Sai's portfolio", "assistant. Ask me anything."],
+  ["Java, Spring Boot, React,", "PostgreSQL, Python & FastAPI."],
 ];
 
 function fillRoundRect(context, x, y, width, height, radius, color) {
@@ -63,65 +63,94 @@ function drawFloor(context, accent) {
   context.restore();
 }
 
-export function drawBrowser(context, colors, x, y, width, height, pulseAge, response) {
+export function drawBrowser(context, colors, x, y, width, height, pulseAge, response, promptText) {
   const active = pulseAge >= 0 && pulseAge < REQUEST_DURATION;
   const returned = pulseAge >= REQUEST_DURATION;
-  const inset = 11;
+  const inset = 10;
+
   context.save();
   context.shadowColor = colors.border;
-  context.shadowBlur = 27;
-  context.shadowOffsetY = 12;
+  context.shadowBlur = 24;
+  context.shadowOffsetY = 10;
   const glass = context.createLinearGradient(x, y, x + width, y + height);
   glass.addColorStop(0, colors.raised);
-  glass.addColorStop(.48, colors.surface);
-  fillRoundRect(context, x, y, width, height, 9, glass);
+  glass.addColorStop(.55, colors.surface);
+  fillRoundRect(context, x, y, width, height, 0, glass);
   context.restore();
-  context.strokeStyle = active || returned ? colors.accent : colors.border;
-  context.stroke();
-  context.save();
-  context.globalAlpha = .65;
-  context.strokeStyle = gradient(context, x, y, x + width, y, colors.bright, colors.surface);
-  context.beginPath();
-  context.moveTo(x + 9, y + 1);
-  context.lineTo(x + width - 9, y + 1);
-  context.stroke();
-  context.restore();
-  for (let dot = 0; dot < 3; dot++) {
-    fillRoundRect(context, x + inset + dot * 7, y + 10, 3, 3, 1.5, colors.accent);
-  }
-  fillRoundRect(context, x + 38, y + 6, width - 48, 12, 4, colors.raised);
-  context.fillStyle = colors.muted;
-  context.font = "8px monospace";
-  context.fillText("localhost / insights", x + 43, y + 15);
 
-  fillRoundRect(context, x + inset, y + 29, width - 2 * inset, 22, 5, colors.raised);
+  // Top chat header bar
+  fillRoundRect(context, x, y, width, 21, 0, colors.raised);
+  fillRoundRect(context, x + inset, y + 8, 6, 6, 3, "#16a34a");
   context.fillStyle = colors.text;
-  context.font = "600 10px system-ui";
-  context.fillText("Summarize these trends", x + 18, y + 43);
+  context.font = "700 9px system-ui";
+  context.fillText("AI Demo", x + inset + 10, y + 13.8);
+  fillRoundRect(context, x + width - 52, y + 5, 42, 12, 6, colors.surface);
+  context.fillStyle = active ? colors.accent : returned ? "#15803d" : colors.muted;
+  context.font = "700 7.2px monospace";
+  context.fillText(returned ? "200 OK" : active ? "TYPING" : "PREVIEW", x + width - 47, y + 13.4);
+
+  // User message bubble (right-aligned)
+  const labelText = (promptText && promptText.trim()) ? promptText.trim().slice(0, 26) : "Say about u";
+  context.font = "600 8.5px system-ui";
+  const measured = Math.min(144, Math.max(76, context.measureText(labelText).width + 20));
+  const userX = x + width - inset - measured;
+  const userY = y + 27;
+  fillRoundRect(context, userX, userY, measured, 19, 8.5, colors.accent);
+  context.fillStyle = colors.surface;
+  context.fillText(labelText, userX + 10, userY + 12.2);
+
+  // AI avatar badge + assistant reply bubble (left-aligned)
+  const aiY = y + 52;
+  fillRoundRect(context, x + inset, aiY, 15, 15, 7.5, colors.raised);
   context.fillStyle = colors.accent;
-  context.font = "600 9px monospace";
-  context.fillText("AI RESPONSE", x + inset, y + 68);
-  fillRoundRect(context, x + width - 44, y + 60, 32, 12, 5, colors.raised);
-  context.fillStyle = colors.accent;
-  context.font = "700 8px monospace";
-  context.fillText(returned ? "200 OK" : active ? "WAIT" : "IDLE", x + width - 39, y + 69);
+  context.font = "700 7px monospace";
+  context.fillText("AI", x + inset + 3.2, aiY + 10);
+
+  const bubbleX = x + inset + 19;
+  const bubbleW = width - inset * 2 - 23;
+  fillRoundRect(context, bubbleX, aiY, bubbleW, 34, 8, colors.raised);
   context.fillStyle = colors.text;
-  context.font = "11px system-ui";
+  context.font = "500 9.2px system-ui";
   if (!returned) {
-    context.fillText(active ? "Processing..." : "Ready for a request", x + inset, y + 86);
-    return;
-  }
-  let visible = Math.floor((pulseAge - REQUEST_DURATION) / 32) + 1;
-  for (const [index, line] of response.entries()) {
-    if (visible <= 0) break;
-    const text = line.slice(0, visible);
-    const baseline = y + 85 + index * 15;
-    context.fillText(text, x + inset, baseline);
-    if (visible < line.length) {
-      context.fillRect(x + inset + context.measureText(text).width + 2, baseline - 9, 1, 11);
+    if (active) {
+      context.fillStyle = colors.accent;
+      for (let d = 0; d < 3; d++) {
+        fillRoundRect(context, bubbleX + 10 + d * 8, aiY + 14.5, 4, 4, 2, colors.accent);
+      }
+      context.fillStyle = colors.muted;
+      context.font = "7.5px system-ui";
+      context.fillText("Analyzing...", bubbleX + 38, aiY + 19.2);
+    } else {
+      context.fillStyle = colors.muted;
+      context.font = "8px system-ui";
+      context.fillText("Click to ask the model", bubbleX + 9, aiY + 19.5);
     }
-    visible -= line.length;
+  } else {
+    let visible = Math.floor((pulseAge - REQUEST_DURATION) / 32) + 1;
+    for (const [index, line] of response.entries()) {
+      if (visible <= 0) break;
+      const text = line.slice(0, visible);
+      const baseline = aiY + 13 + index * 12;
+      context.fillText(text, bubbleX + 9, baseline);
+      if (visible < line.length) {
+        context.fillStyle = colors.accent;
+        context.fillRect(bubbleX + 9 + context.measureText(text).width + 1.5, baseline - 7.5, 1, 9);
+        context.fillStyle = colors.text;
+      }
+      visible -= line.length;
+    }
   }
+
+  // Bottom chat input bar + send button
+  const inputY = y + height - 21;
+  fillRoundRect(context, x + inset, inputY, width - inset * 2 - 20, 15, 7.5, colors.raised);
+  context.fillStyle = colors.muted;
+  context.font = "7.5px system-ui";
+  context.fillText("Ask a follow-up...", x + inset + 8, inputY + 10);
+  fillRoundRect(context, x + width - inset - 15, inputY, 15, 15, 7.5, colors.accent);
+  context.fillStyle = colors.surface;
+  context.font = "700 8px system-ui";
+  context.fillText("↑", x + width - inset - 10, inputY + 10.5);
 }
 
 function drawServer(context, colors, x, y, activity, elapsed) {

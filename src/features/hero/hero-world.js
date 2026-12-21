@@ -5,6 +5,7 @@ import {
   SphereGeometry, SRGBColorSpace, TorusGeometry, TubeGeometry, Vector3, WebGLRenderer,
 } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { drawBrowser, REQUEST_DURATION } from "./draw-signal";
 
 export function createHeroWorld(canvas, colors, light) {
@@ -18,19 +19,46 @@ export function createHeroWorld(canvas, colors, light) {
   const camera = new PerspectiveCamera(35, 1, .1, 60);
   const stage = new Group();
   world.add(stage);
-  world.add(new AmbientLight(light ? 0xf1fff8 : 0xc8ece4, light ? 1.72 : 1.24));
-  const key = new DirectionalLight(0xf0fff9, 2.9);
+  const controls = new OrbitControls(camera, canvas);
+  controls.enableDamping = true;
+  controls.dampingFactor = .06;
+  controls.enablePan = false;
+  controls.enableZoom = false;
+  controls.minDistance = 6.5;
+  controls.maxDistance = 18;
+  controls.maxPolarAngle = Math.PI * .49;
+  controls.target.set(.05, 1.32, 0);
+  camera.position.set(.35, 1.95, 10.6);
+  controls.update();
+  world.add(new AmbientLight(light ? 0xffffff : 0xe8eaed, light ? 1.25 : 1.24));
+  const key = new DirectionalLight(0xffffff, light ? 2.1 : 2.9);
   key.position.set(-3, 6, 5);
   world.add(key);
-  const rim = new PointLight(light ? 0x469a78 : 0x62edbe, 18, 14);
+  const accentColor = new Color(colors.accent || "#74d7b0");
+  const brightColor = new Color(colors.bright || "#a4ead0");
+  const surfaceColor = new Color(colors.surface || (light ? "#ffffff" : "#151b19"));
+  const raisedColor = new Color(colors.raised || (light ? "#edf3f0" : "#202925"));
+  const borderColor = new Color(colors.border || "#65716b");
+  const rim = new PointLight(accentColor.getHex(), 18, 14);
   rim.position.set(2, 4, -3);
   world.add(rim);
 
-  const metal = new MeshStandardMaterial({ color: light ? "#a5bbb1" : "#344d42", roughness: .37, metalness: .25 });
-  const edge = new MeshStandardMaterial({ color: light ? "#e7f2eb" : "#6e9383", roughness: .43 });
-  const dark = new MeshStandardMaterial({ color: light ? "#427062" : "#172822", roughness: .52 });
-  const vent = new MeshBasicMaterial({ color: light ? "#53736a" : "#527064" });
-  const accent = new MeshBasicMaterial({ color: colors.accent });
+  const metal = new MeshStandardMaterial({
+    color: light ? new Color("#d8d6cf") : raisedColor.clone().lerp(accentColor, .12),
+    roughness: light ? .42 : .37, metalness: light ? .18 : .25,
+  });
+  const edge = new MeshStandardMaterial({
+    color: light ? new Color("#eceae4") : borderColor.clone().lerp(accentColor, .18),
+    roughness: .4,
+  });
+  const dark = new MeshStandardMaterial({
+    color: light ? new Color("#3f3d38") : surfaceColor.clone().lerp(accentColor, .05),
+    roughness: .5,
+  });
+  const vent = new MeshBasicMaterial({
+    color: light ? new Color("#6e6b63") : borderColor.clone().lerp(raisedColor, .25),
+  });
+  const accent = new MeshBasicMaterial({ color: accentColor });
   const boxGeometries = new Map();
   function box(parent, material, size, position, radius = 0) {
     const key = [...size, radius].join(",");
@@ -81,59 +109,66 @@ export function createHeroWorld(canvas, colors, light) {
 
 
   const screen = new Group();
-  screen.position.set(-1.27, 1.31, .93);
+  screen.position.set(-1.27, 1.48, .93);
   screen.rotation.set(-.09, .26, 0);
   stage.add(screen);
-  box(screen, dark, [2.94, 1.76, .21], [0, 0, -.075], .096);
-  box(screen, edge, [2.86, 1.69, .10], [0, .01, .045], .048);
+  box(screen, dark, [3.26, 2.02, .22], [0, 0, -.075], .096);
+  box(screen, edge, [3.18, 1.94, .10], [0, .01, .045], .048);
   const screenImage = document.createElement("canvas");
-  screenImage.width = 640;
-  screenImage.height = 382;
+  screenImage.width = 1024;
+  screenImage.height = 610;
   const ctx = screenImage.getContext("2d");
   const display = new CanvasTexture(screenImage);
   display.colorSpace = SRGBColorSpace;
-  display.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 4);
-  const panel = new Mesh(new PlaneGeometry(2.77, 1.61), new MeshBasicMaterial({ map: display }));
+  display.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  const panel = new Mesh(new PlaneGeometry(3.06, 1.82), new MeshBasicMaterial({ map: display }));
   panel.position.z = .101;
   screen.add(panel);
-  box(screen, metal, [.16, .27, .22], [0, -.99, -.06]);
-  box(screen, metal, [1.08, .075, .57], [0, -1.105, -.03], .036);
+  box(screen, metal, [.16, .44, .22], [0, -1.205, -.06]);
+  box(screen, metal, [1.14, .075, .58], [0, -1.405, -.03], .036);
 
   const server = new Group();
   server.position.set(1.61, .17, .09);
   server.rotation.y = -.18;
   stage.add(server);
-  // R760 8-bay configuration: left controls, eight carriers, two grilles, right controls.
-  box(server, metal, [2.55, .51, 1.45], [0, .255, 0], .04);
-  box(server, dark, [2.48, .45, .08], [0, .25, .735], .022);
   const greenStatus = new MeshBasicMaterial({ color: "#54e78c" });
   const blueHealth = new MeshBasicMaterial({ color: "#529fff" });
   const activityOff = new Color("#20382c");
   const activityOn = new Color("#8cffab");
   const activityLeds = [];
-  for (let bay = 0; bay < 8; bay++) {
-    const x = -.99 + bay * .115;
-    box(server, edge, [.105, .37, .045], [x, .25, .79], .009);
-    box(server, dark, [.066, .225, .016], [x, .225, .817], .007);
-    const activity = new MeshBasicMaterial({ color: activityOff });
-    box(server, activity, [.032, .025, .012], [x - .022, .405, .821]);
-    box(server, greenStatus, [.032, .025, .012], [x + .022, .405, .821]);
-    activityLeds.push(activity);
-  }
-  for (const x of [.235, .865]) {
-    box(server, edge, [.60, .37, .036], [x, .25, .786], .012);
-    for (let slot = 0; slot < 9; slot++) {
-      box(server, vent, [.025, .30, .012], [x + (slot - 4) * .055, .25, .806]);
+  function addServerRack(yOffset) {
+    const rack = new Group();
+    rack.position.y = yOffset;
+    server.add(rack);
+    // R760 8-bay configuration: left controls, eight carriers, two grilles, right controls.
+    box(rack, metal, [2.55, .51, 1.45], [0, .255, 0], .04);
+    box(rack, dark, [2.48, .45, .08], [0, .25, .735], .022);
+    for (let bay = 0; bay < 8; bay++) {
+      const x = -.99 + bay * .115;
+      box(rack, edge, [.105, .37, .045], [x, .25, .79], .009);
+      box(rack, dark, [.066, .225, .016], [x, .225, .817], .007);
+      const activity = new MeshBasicMaterial({ color: activityOff });
+      box(rack, activity, [.032, .025, .012], [x - .022, .405, .821]);
+      box(rack, greenStatus, [.032, .025, .012], [x + .022, .405, .821]);
+      activityLeds.push(activity);
     }
+    for (const x of [.235, .865]) {
+      box(rack, edge, [.60, .37, .036], [x, .25, .786], .012);
+      for (let slot = 0; slot < 9; slot++) {
+        box(rack, vent, [.025, .30, .012], [x + (slot - 4) * .055, .25, .806]);
+      }
+    }
+    for (let indicator = 0; indicator < 5; indicator++) {
+      box(rack, vent, [.024, .023, .012], [-1.214, .39 - indicator * .066, .786]);
+    }
+    box(rack, blueHealth, [.026, .155, .014], [-1.158, .24, .788], .006);
+    box(rack, greenStatus, [.060, .048, .014], [1.204, .395, .789], .008);
+    box(rack, vent, [.066, .038, .012], [1.204, .29, .788]);
+    box(rack, vent, [.066, .030, .012], [1.204, .20, .788]);
+    box(rack, vent, [.025, .018, .012], [1.204, .14, .788]); // iDRAC Direct indicator, disconnected.
   }
-  for (let indicator = 0; indicator < 5; indicator++) {
-    box(server, vent, [.024, .023, .012], [-1.214, .39 - indicator * .066, .786]);
-  }
-  box(server, blueHealth, [.026, .155, .014], [-1.158, .24, .788], .006);
-  box(server, greenStatus, [.060, .048, .014], [1.204, .395, .789], .008);
-  box(server, vent, [.066, .038, .012], [1.204, .29, .788]);
-  box(server, vent, [.066, .030, .012], [1.204, .20, .788]);
-  box(server, vent, [.025, .018, .012], [1.204, .14, .788]); // iDRAC Direct indicator, disconnected.
+  addServerRack(0);
+  addServerRack(.55);
 
   const segmentsX = 20;
   const segmentsZ = 16;
@@ -144,7 +179,7 @@ export function createHeroWorld(canvas, colors, light) {
   const attributes = new Float32Array(vertices.count * 3);
   membrane.setAttribute("color", new BufferAttribute(attributes, 3));
   const meshGroup = new Group();
-  meshGroup.position.set(.14, 2.82, -.50);
+  meshGroup.position.set(.14, 3.08, -.50);
   stage.add(meshGroup);
   const skin = new Mesh(membrane, new MeshBasicMaterial({
     vertexColors: true, transparent: true, opacity: light ? .22 : .25, side: DoubleSide, depthWrite: false,
@@ -168,17 +203,21 @@ export function createHeroWorld(canvas, colors, light) {
     vertexColors: true, size: .032, transparent: true, opacity: .9, depthWrite: false,
   }));
   meshGroup.add(skin, grid, points);
-  const low = new Color(light ? "#15825e" : "#267d64");
-  const high = new Color(light ? "#184c3b" : "#b9ffe2");
+  const low = light ? accentColor.clone() : accentColor.clone().lerp(dark.color, .32);
+  const high = light ? new Color("#c89f3f") : brightColor.clone().lerp(new Color("#ffffff"), .18);
   const vertexColor = new Color();
 
   stage.updateMatrixWorld(true);
-  const start = screen.localToWorld(new Vector3(1.39, -.45, .16));
-  const end = screen.localToWorld(new Vector3(1.42, .55, .18));
+  const start = screen.localToWorld(new Vector3(1.1, -.45, -.19));
+  const end = screen.localToWorld(new Vector3(1.1, .55, -.19));
   const route = new CatmullRomCurve3([
-    start, new Vector3(.17, .55, 1.18), new Vector3(1.36, .55, 1.04),
-    new Vector3(2.61, .83, .90), new Vector3(.60, 2.80, .36),
-    new Vector3(-.89, 2.70, .30), end,
+    start,
+    new Vector3(.15, .52, -.55),
+    new Vector3(1.45, .52, -.72),
+    new Vector3(2.45, .86, -.78),
+    new Vector3(1.15, 2.75, -.58),
+    new Vector3(-.65, 2.68, -.38),
+    end,
   ], false, "centripetal");
   const line = new Mesh(new TubeGeometry(route, 96, .014, 6), new MeshBasicMaterial({
     color: colors.accent, transparent: true, opacity: light ? .39 : .46,
@@ -212,13 +251,13 @@ export function createHeroWorld(canvas, colors, light) {
   function resize(width, height, ratio) {
     if (!width || !height) return;
     aspect = width / height;
-    renderer.setPixelRatio(Math.min(ratio, 1.7));
+    renderer.setPixelRatio(Math.min(ratio, 2));
     renderer.setSize(width, height, false);
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
   }
 
-  function render(position, elapsed, age, response) {
+  function render(position, elapsed, age, response, promptText) {
     const time = elapsed / 1000;
     const active = age >= 0 && age < REQUEST_DURATION;
     const progress = active ? age / REQUEST_DURATION : 0;
@@ -229,10 +268,7 @@ export function createHeroWorld(canvas, colors, light) {
     line.material.opacity = active ? .66 : light ? .31 : .37;
     skin.material.opacity = .20 + inference * .19;
     grid.material.opacity = (light ? .49 : .46) + inference * .27;
-    const distance = Math.max(1, 1.12 / aspect);
-    camera.position.set((3.12 + position.x * .72) * distance,
-      (4.63 - position.y * .26) * distance, (9.8 + .15 * position.y) * distance);
-    camera.lookAt(0, 1.22, 0);
+    controls.update();
     for (let index = 0; index < vertices.count; index++) {
       const x = vertices.getX(index);
       const z = vertices.getZ(index);
@@ -245,10 +281,11 @@ export function createHeroWorld(canvas, colors, light) {
     }
     membrane.attributes.position.needsUpdate = true;
     membrane.attributes.color.needsUpdate = true;
-    // Show one drive at a time as the packet crosses the server.
-    const driveStep = (progress - .22) * activityLeds.length / .32;
+    // Show one drive at a time per rack as the packet crosses the servers.
+    const driveStep = (progress - .22) * 8 / .32;
     activityLeds.forEach((led, index) => {
-      const lit = active && driveStep >= index && driveStep < index + .8;
+      const bayIndex = index % 8;
+      const lit = active && driveStep >= bayIndex && driveStep < bayIndex + .8;
       led.color.copy(lit ? activityOn : activityOff);
     });
     packets.forEach((packet, index) => {
@@ -266,13 +303,13 @@ export function createHeroWorld(canvas, colors, light) {
     }
 
     const textFrame = age < 0 ? -2 : active ? -1 : Math.min(120, Math.floor((age - REQUEST_DURATION) / 32));
-    const nextKey = response[0] + textFrame;
+    const nextKey = (promptText || "") + "|" + response[0] + textFrame;
     if (nextKey !== displayKey) {
       displayKey = nextKey;
       ctx.setTransform(screenImage.width / 193, 0, 0, screenImage.height / 113, 0, 0);
       ctx.fillStyle = colors.surface;
       ctx.fillRect(0, 0, 193, 113);
-      drawBrowser(ctx, colors, 0, 0, 193, 113, age, response);
+      drawBrowser(ctx, colors, 0, 0, 193, 113, age, response, promptText);
       display.needsUpdate = true;
     }
     renderer.render(world, camera);
@@ -287,6 +324,7 @@ export function createHeroWorld(canvas, colors, light) {
     });
     geometries.forEach(geometry => geometry.dispose());
     materials.forEach(material => material.dispose());
+    controls.dispose();
     display.dispose();
     shadow.dispose();
     renderer.dispose();
