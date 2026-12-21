@@ -4,7 +4,7 @@ import react from '@vitejs/plugin-react-swc'
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [tailwindcss(),react()],
-  base:"/Sai-Teja-Venkata-Vinay-Adapa",
+  plugins: [tailwindcss(), react()],
+  base: process.env.VERCEL ? "/" : "/Sai-Teja-Venkata-Vinay-Adapa/",
   build: { manifest: true }
 })
