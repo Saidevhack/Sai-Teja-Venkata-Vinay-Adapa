@@ -1,14 +1,26 @@
-# Sai Teja Venkata Vinay Adapa portfolio
+# Sai Teja Venkata Vinay Adapa — Portfolio
 
-A backend-first full-stack engineering portfolio built with React, Vite, and Tailwind CSS.
-Professional experience spans React browser extensions and Python data validation;
-featured work includes CareerNexus, DevBridge IDE, and IntelliAgents AutoAuth.
+A **Full-Stack & Backend Engineering** portfolio built with **React 19**, **Vite 6**, **Tailwind CSS v4**, **Framer Motion**, and **Three.js**.
 
-[Live portfolio](https://22a31a0525.github.io/Sai-Teja-Venkata-Vinay-Adapa/)
+**[Live Portfolio](https://saidevhack.github.io/Sai-Teja-Venkata-Vinay-Adapa/)**
+
+## Highlights
+
+- **Pure Tailwind CSS v4 architecture** — centralized design tokens in `src/index.css` (`@theme inline`) with crisp **dark** and **light** themes (`Sun / Moon` pill toggle).
+- **Interactive 3D Hero scene** — dual R760 server racks, rear-routed signal cabling, floating AI mesh wave, `OrbitControls` 360° rotation, and a regex-powered preview chat bar that navigates smoothly to every section (`projects`, `skills`, `about`, `experience`, `contact`).
+- **Floating glass pill navbar** — animated `layoutId` active indicator, inverted `ST` monogram badge, and responsive mobile drawer.
+- **Featured Projects (6)** — **IntelliAgents AutoAuth**, **FlashGate**, **Qwen3-8B Cyber Agent**, **CodexAssistant**, **DevBridge IDE**, and **CareerNexus** with live screenshots and architecture previews.
+- **Experience, About & Skills** — clean 2-column **SuperCommands** experience card, backend-first competency overview, grouped technical skills, and education (`B.Tech CSE, 2026`).
+- **Contact form** — client-side validation, character counter, copyable email address, and prefilled `mailto:` submission.
+
+## Typography & Theme
+
+- **Fonts:** `Geist` (UI/body) + `JetBrains Mono` (code/labels/metrics) via Google Fonts.
+- **Palette:** Soft muted gold accent on dark carbon (`#0e0e0c`) / warm alabaster light (`#f8f8f6`).
 
 ## Development
 
-Use Node.js 20 or newer and install the locked dependencies:
+Requires **Node.js 20+**:
 
 ```sh
 npm ci
@@ -17,52 +29,20 @@ npm run dev
 
 Vite serves the app under `/Sai-Teja-Venkata-Vinay-Adapa/`.
 
-## Checks and production output
+## Checks & Production Build
 
 ```sh
 npm test
 npm run lint
 npm run build
-npm run verify:release
 npm run preview
 ```
 
-The build creates a Vite bundle, then prerenders the portfolio into `dist/index.html`.
-React hydrates that content in the browser. Project and case-study fragments share
-the same page and work under the GitHub Pages base path. The October 2026 refresh
-passes the production build and release checks; see the refresh notes for browser
-verification and remaining deployment checks.
+## Structure
 
-## Architecture
-
-The application shell lives in `src/app`. Feature components live in
-`src/features`, shared layout in `src/components/layout`, content records in
-`src/content`, contact integration in `src/services`, and design tokens and CSS
-in `src/styles`. The contact form validates locally and opens the visitor's email app.
-
-## Content and implementation records
-
-- [Phase 0 evidence audit](docs/phase-0/README.md)
-- [Phase 1 shared information hierarchy](docs/phase-1/README.md)
-- [Phase 2 case studies](docs/phase-2/README.md)
-- [Phase 3 visual system](docs/phase-3/README.md)
-- [Phases 4 and 5 architecture and accessibility](docs/phase-4-5/README.md)
-- [Phases 6 through 8 and release gates](docs/release/README.md)
-- [Backend-first full-stack refresh](docs/refresh/README.md)
-
-Numerical outcome claims need measurement evidence. Individual module ownership,
-employment dates, resume freshness, and demo operation are documented with their
-verification status.
-
-## Contact form
-
-The form validates locally and opens the visitor's email app with the message prefilled. No message is stored on a server.
-
-## Publishing
-
-GitHub Actions provides a manually dispatched Publish portfolio workflow. It
-requires passing lint, tests, production build, artifact checks, and a production
-dependency audit. Configure the repository's Pages source to GitHub Actions first.
-The latest implementation has been built and verified locally, but has not been published.
-See the refresh notes and release gates before deployment.
-
+- `src/app/` — application shell & page composition (`App.jsx`, `PortfolioPage.jsx`)
+- `src/components/layout/` — `Navbar.jsx`, `Footer.jsx`
+- `src/features/` — `hero/`, `projects/`, `about/`, `experience/`, `contact/`
+- `src/theme/` — theme provider, policy, and pill toggle
+- `src/content/` — profile, navigation, and experience records
+- `src/index.css` — sole stylesheet (`@import "tailwindcss"`, `@theme inline` tokens, base styles)
