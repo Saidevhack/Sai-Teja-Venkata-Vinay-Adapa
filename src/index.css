@@ -3,11 +3,8 @@
 @import "./styles/layout.css";
 @import "./styles/components.css";
 
-
-
-
-
-
-
-
-
+.hero-3d-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}

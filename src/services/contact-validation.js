@@ -11,9 +11,3 @@ export function validateContact(input) {
   }
   return { data, errors, valid: Object.keys(errors).length === 0 };
 }
-
-export function contactErrorMessage(error) {
-  if (error?.code === "permission-denied") return "The message service could not accept your message. Please email me instead.";
-  if (error?.code === "unavailable" || error?.code === "deadline-exceeded") return "The message service is unavailable. Your message is still here; try again or email me.";
-  return "Your message could not be saved. Your text is still here; try again or email me.";
-}

@@ -1,0 +1,33 @@
+.hero-signal {
+  min-width: 0;
+  width: 100%;
+  max-width: 36rem;
+  justify-self: center;
+}
+
+.signal-surface {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.14;
+  border-radius: var(--radius-card);
+  background:
+    radial-gradient(ellipse at 52% 68%, var(--color-accent-soft), transparent 60%),
+    radial-gradient(ellipse at 53% 45%, color-mix(in srgb, var(--color-raised) 58%, transparent), transparent 70%);
+}
+
+.signal-surface canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.signal-hint {
+  margin: -.25rem 0 0;
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+

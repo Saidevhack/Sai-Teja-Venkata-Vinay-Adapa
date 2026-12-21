@@ -3,5 +3,5 @@ export const profile = {
   name: "Sai Teja Venkata Vinay Adapa",
   email: "teja90226@gmail.com",
   linkedin: "https://www.linkedin.com/in/sai-teja-venkata-vinay-adapa/",
-  github: "https://github.com/22A31A0525",
+  github: "https://github.com/Saidevhack",
 };

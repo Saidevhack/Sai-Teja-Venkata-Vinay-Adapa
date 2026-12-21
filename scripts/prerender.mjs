@@ -13,7 +13,7 @@ try {
   const template = await readFile("dist/index.html", "utf8");
   if (!template.includes('<div id="root"></div>')) throw new Error("Prerender root placeholder missing");
   await writeFile("dist/index.html", template.replace('<div id="root"></div>', `<div id="root">${markup}</div>`));
-  console.log("Prerendered shared portfolio and all case-study content.");
+  console.log("Prerendered the portfolio.");
 } finally {
   await server.close();
 }

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { contactErrorMessage, validateContact } from "../src/services/contact-validation.js";
+import { validateContact } from "../src/services/contact-validation.js";
 
 test("whitespace-only names and messages cannot be submitted", () => {
   const result = validateContact({ name: "  ", email: "person@example.com", message: "\n " });
@@ -18,11 +18,6 @@ test("invalid email and oversized messages are rejected", () => {
   assert.equal(result.valid, false);
   assert.ok(result.errors.email);
   assert.ok(result.errors.message);
-});
-test("service failures offer a contact fallback", () => {
-  assert.match(contactErrorMessage({ code: "permission-denied" }), /email/);
-  assert.match(contactErrorMessage({ code: "unavailable" }), /still here/);
-  assert.match(contactErrorMessage(new Error("unknown")), /email/);
 });
 test("missing or non-text payload values are rejected safely", () => {
   assert.equal(validateContact(null).valid, false);

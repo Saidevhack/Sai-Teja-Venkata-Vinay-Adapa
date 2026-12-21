@@ -1,0 +1,61 @@
+.content-section.contact-section {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+.contact-details { padding-top: clamp(0rem, 2vw, 1.3rem); }
+.contact-details .section-title {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 3.45rem);
+  line-height: 1.08;
+  letter-spacing: -.045em;
+}
+.contact-details .section-copy { max-width: 34ch; margin: 1rem 0 0; }
+.contact-email {
+  display: grid;
+  gap: .3rem;
+  max-width: 100%;
+  width: fit-content;
+  margin-top: 1.5rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--color-border-subtle);
+  color: var(--color-muted);
+  font-size: .85rem;
+  font-style: normal;
+}
+.contact-email a { width: fit-content; max-width: 100%; overflow-wrap: anywhere; font-size: .95rem; }
+
+.contact-section .contact-card {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+  padding: clamp(1.15rem, 3vw, 2rem);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+.contact-field-message, .contact-submit { grid-column: 1 / -1; }
+.contact-card .form-field :is(input, textarea) { min-width: 0; padding-inline: .85rem; }
+.contact-card .form-field textarea { display: block; min-height: 9rem; }
+.contact-card .form-field [aria-invalid="true"] { border-color: var(--color-error); }
+.contact-card .contact-submit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  padding-top: .9rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+.contact-card .contact-submit button { width: auto; gap: .65rem; }
+.contact-status { color: var(--color-copy); font-size: .875rem; flex: 1 1 12rem; }
+.contact-status:empty { flex: none; }
+
+@media (max-width: 767px) {
+  .content-section.contact-section { grid-template-columns: 1fr; }
+  .contact-details { padding-top: 0; }
+}
+@media (max-width: 480px) {
+  .contact-section .contact-card { grid-template-columns: minmax(0, 1fr); }
+  .contact-card .contact-submit button { width: 100%; }
+}

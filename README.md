@@ -16,7 +16,6 @@ npm run dev
 ```
 
 Vite serves the app under `/Sai-Teja-Venkata-Vinay-Adapa/`.
-An optional Firebase public-key override is documented in `.env.example`.
 
 ## Checks and production output
 
@@ -39,7 +38,7 @@ verification and remaining deployment checks.
 The application shell lives in `src/app`. Feature components live in
 `src/features`, shared layout in `src/components/layout`, content records in
 `src/content`, contact integration in `src/services`, and design tokens and CSS
-in `src/styles`. Firebase loads on submission rather than during initial reading.
+in `src/styles`. The contact form validates locally and opens the visitor's email app.
 
 ## Content and implementation records
 
@@ -55,15 +54,9 @@ Numerical outcome claims need measurement evidence. Individual module ownership,
 employment dates, resume freshness, and demo operation are documented with their
 verification status.
 
-## Contact service
+## Contact form
 
-The form saves validated messages to the existing Firestore contacts collection.
-A direct email link remains available. Saving a message does not establish email
-notification delivery.
-
-`firestore.rules` is a local proposed policy. Existing cloud rules and App Check
-enforcement are not verified. Merge and emulator-test the policy before any
-deployment; see the phase notes for scope and remaining checks.
+The form validates locally and opens the visitor's email app with the message prefilled. No message is stored on a server.
 
 ## Publishing
 

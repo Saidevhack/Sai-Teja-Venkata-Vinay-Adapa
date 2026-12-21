@@ -1,20 +1,17 @@
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
-import { featuredProjects } from "../src/content/portfolio.js";
-import { caseStudies } from "../src/content/case-studies.js";
 
 const html = await readFile("dist/index.html", "utf8");
 assert.equal((html.match(/<h1\b/g) || []).length, 1, "Exactly one prerendered main heading required");
-assert.ok(html.includes("Backend Engineer"), "Prerendered portfolio content missing");
-assert.ok(html.includes("Full-Stack Developer"), "Full-stack positioning missing from prerendered content");
-assert.ok(html.indexOf('id="experience"') < html.indexOf('id="portfolio"'), "Experience must precede selected work");
+assert.ok(html.includes("AI Developer"), "Prerendered portfolio content missing");
+assert.ok(html.includes("Full-Stack Engineer"), "Full-stack positioning missing from prerendered content");
+const sectionIds = [...html.matchAll(/<section\b[^>]*\bid="([^"]+)"/g)].map((match) => match[1]);
+assert.deepEqual(sectionIds, ["home", "experience", "about", "contact"], "Unexpected main sections or section order");
 assert.ok(!html.includes("/src/assets/"), "Development asset URLs leaked into release HTML");
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(new Set(ids).size, ids.length, "Duplicate HTML IDs");
 for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(match[1]), `Missing anchor ${match[1]}`);
-for (const project of featuredProjects) assert.ok(ids.includes(`${project.id}-case-study`), `Missing study ${project.id}`);
-for (const study of caseStudies) for (const source of study.sources) assert.ok(source.url.startsWith("https://github.com/"), "Unexpected evidence URL");
 for (const match of html.matchAll(/(?:src|href)="\/Sai-Teja-Venkata-Vinay-Adapa\/([^"#?]+)"/g)) {
   assert.ok(!match[1].includes(".."), "Asset path escapes dist");
   await stat(`dist/${match[1]}`);

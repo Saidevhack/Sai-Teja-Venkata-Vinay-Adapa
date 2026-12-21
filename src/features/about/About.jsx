@@ -1,39 +1,30 @@
-import ResumeLink from "../../components/ResumeLink";
-import { credentials } from "../../content/credentials";
+import "../../styles/about.css";
 import Reveal from "../../motion/Reveal";
+
 export default function About() {
   return (
-    <Reveal tabIndex={-1} id="about" className="content-section" aria-labelledby="about-title">
-      <p className="eyebrow">Background</p><h2 id="about-title" className="section-title">About me</h2>
-      <div className="two-column">
-        <div>
-          <p className="section-copy">I am Sai Teja Venkata Vinay Adapa, a recent Computer Science graduate
-            focused on backend engineering and full-stack development. My work includes leading CareerNexus backend development
-            and contributing to applications with real-time and data-processing workflows.</p>
-          <p className="section-copy">My React and browser-extension experience helps me connect backend services
-            to the people who use them. I am seeking backend and full-stack development opportunities
-            building interfaces, APIs, and reliable application services.</p>
-          <ResumeLink />
-        </div>
-        <div className="surface">
-          <h3 className="card-title">Education</h3><p>Bachelor of Technology · Computer Science</p>
-          <p className="section-copy">Pragati Engineering College, Surampalem</p>
-          <p className="accent-copy">Recent graduate · CGPA 8.04/10</p>
-          <div className="action-row">
-            <a className="text-link" href="https://leetcode.com/u/22A31A0525/" target="_blank" rel="noopener noreferrer">LeetCode ↗</a>
-            <a className="text-link" href="https://www.hackerrank.com/profile/22A31A0_525" target="_blank" rel="noopener noreferrer">HackerRank ↗</a>
+    <Reveal tabIndex={-1} id="about" className="content-section about-section" aria-labelledby="about-title">
+      <h2 id="about-title" className="section-title about-heading">About me</h2>
+      <div className="about-layout">
+        <div className="about-story">
+          <p className="about-lead">I like taking a process with lots of moving parts and making it easier to use.</p>
+          <div className="about-work">
+            <div>
+              <h3>AI workflows</h3>
+              <p>On IntelliAgents AutoAuth, I helped track cases and coordinate background tasks in Python and FastAPI for an AI-assisted document review prototype.</p>
+            </div>
+            <div>
+              <h3>Backend engineering</h3>
+              <p>I led backend development for CareerNexus, building Spring Boot APIs backed by PostgreSQL to handle campus recruitment and applications.</p>
+            </div>
           </div>
         </div>
+        <div className="about-education">
+          <h3>Education</h3>
+          <p className="about-degree">B.Tech in Computer Science and Engineering</p>
+          <p className="about-college">Pragati Engineering College</p>
+        </div>
       </div>
-      <details className="surface secondary-collection">
-        <summary>Credentials <span className="summary-note">Explore certificates and recognition</span></summary>
-        <div className="credential-grid">{credentials.map((credential) => (
-          <a key={credential.name} href={credential.image} target="_blank" rel="noopener noreferrer">
-            <img src={credential.image} alt={`${credential.name} credential`} loading="lazy" width="240" height="170" />
-            <span>{credential.name} ↗</span>
-          </a>
-        ))}</div>
-      </details>
     </Reveal>
   );
 }
