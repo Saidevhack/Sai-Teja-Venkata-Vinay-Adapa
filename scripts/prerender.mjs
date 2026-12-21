@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { createServer } from "vite";
 
-const base = "/Sai-Teja-Venkata-Vinay-Adapa/";
+const base = process.env.VERCEL ? "/" : "/Sai-Teja-Venkata-Vinay-Adapa/";
 const server = await createServer({ server: { middlewareMode: true }, appType: "custom" });
 try {
   const { render } = await server.ssrLoadModule("/src/entry-server.jsx");
