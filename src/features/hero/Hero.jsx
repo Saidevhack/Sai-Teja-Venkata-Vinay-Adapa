@@ -34,7 +34,7 @@ export default function Hero() {
           id="hero-title"
           className="m-0 text-[clamp(2.1rem,8vw,3.1rem)] md:text-[clamp(2.35rem,4.1vw,3.65rem)] font-bold leading-[1.05] tracking-[-0.045em] text-text text-balance"
         >
-          Hey, I&rsquo;m Sai Teja<span className="text-accent">.</span>
+          Sai Teja Adapa
         </h1>
 
         <p className="mt-3.5 mb-0 text-accent-strong text-[clamp(1.05rem,1.5vw,1.32rem)] font-semibold leading-[1.35] tracking-[-0.015em]">
