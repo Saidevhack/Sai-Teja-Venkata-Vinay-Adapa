@@ -2,6 +2,12 @@
   <rect width="1200" height="630" fill="#101214"/>
   <rect x="60" y="60" width="1080" height="510" rx="28" fill="#191d21" stroke="#303833"/>
   <path d="M88 60h1024" stroke="#74d7b0" stroke-width="3"/>
+  <g transform="translate(918 110) scale(2.53125)">
+    <rect width="64" height="64" rx="14" fill="#101214" />
+    <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#74d7b0" stroke-opacity="0.35" stroke-width="2" />
+    <text x="28" y="42" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="28" font-weight="800" letter-spacing="-1" fill="#e8fff5">ST</text>
+    <circle cx="50" cy="40" r="4" fill="#74d7b0" />
+  </g>
   <g font-family="Segoe UI,Arial,sans-serif">
     <text x="110" y="150" fill="#74d7b0" font-size="24" letter-spacing="2">SAI TEJA VENKATA VINAY ADAPA</text>
     <text x="110" y="260" fill="#f2f3f2" font-size="76" font-weight="700">Backend Engineer</text>
