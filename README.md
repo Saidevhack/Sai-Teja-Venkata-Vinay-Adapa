@@ -2,7 +2,7 @@
 
 A **Full-Stack & Backend Engineering** portfolio built with **React 19**, **Vite 6**, **Tailwind CSS v4**, **Framer Motion**, and **Three.js**.
 
-**[Live Portfolio](https://saidevhack.github.io/Sai-Teja-Venkata-Vinay-Adapa/)**
+**[Live Portfolio](https://www.saitejaadapa.me/)**
 
 ## Highlights
 
