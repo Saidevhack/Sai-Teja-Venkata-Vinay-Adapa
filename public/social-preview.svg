@@ -1,19 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#101214"/>
-  <rect x="60" y="60" width="1080" height="510" rx="28" fill="#191d21" stroke="#303833"/>
-  <path d="M88 60h1024" stroke="#74d7b0" stroke-width="3"/>
-  <g transform="translate(918 110) scale(2.53125)">
-    <rect width="64" height="64" rx="14" fill="#101214" />
-    <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#74d7b0" stroke-opacity="0.35" stroke-width="2" />
-    <text x="28" y="42" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="28" font-weight="800" letter-spacing="-1" fill="#e8fff5">ST</text>
-    <circle cx="50" cy="40" r="4" fill="#74d7b0" />
+  <defs>
+    <radialGradient id="glow" cx="80%" cy="46%" r="54%">
+      <stop stop-color="#302c1c" />
+      <stop offset="1" stop-color="#0e0e0c" />
+    </radialGradient>
+    <linearGradient id="gold" x2="1" y2="1">
+      <stop stop-color="#e5cf7b" />
+      <stop offset="1" stop-color="#c9a227" />
+    </linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#e5cf7b" opacity=".33" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#glow)" />
+  <rect x="25" y="25" width="1150" height="580" rx="30" fill="none" stroke="#595548" />
+  <path d="M55 25h234" stroke="#d4b13b" stroke-width="3" />
+  <path d="M720 84h396v458H720z" fill="url(#dots)" />
+  <path d="M728 228a190 190 0 0 1 361-21M1089 423a190 190 0 0 1-361-21" fill="none" stroke="#595548" />
+  <circle cx="918" cy="315" r="175" fill="none" stroke="#c9a227" stroke-opacity=".35" />
+  <circle cx="728" cy="228" r="4" fill="#e5cf7b" />
+  <circle cx="1089" cy="423" r="4" fill="#e5cf7b" />
+
+  <g transform="translate(780 177) scale(4.3125)" font-family="Segoe UI,sans-serif">
+    <rect width="64" height="64" rx="14" fill="#171714" />
+    <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="url(#gold)" stroke-width="2" />
+    <text x="28" y="42" text-anchor="middle" font-size="28" font-weight="800" letter-spacing="-1" fill="#f3f2ec">ST</text>
+    <circle cx="50" cy="40" r="4" fill="#e5cf7b" />
   </g>
-  <g font-family="Segoe UI,Arial,sans-serif">
-    <text x="110" y="150" fill="#74d7b0" font-size="24" letter-spacing="2">SAI TEJA VENKATA VINAY ADAPA</text>
-    <text x="110" y="260" fill="#f2f3f2" font-size="76" font-weight="700">Backend Engineer</text>
-    <text x="110" y="330" fill="#a4ead0" font-size="50" font-weight="600">&amp; Full-Stack Developer</text>
-    <text x="110" y="405" fill="#c2c7c5" font-size="28">APIs · Interfaces · Real-time services</text>
-    <path d="M110 455h980" stroke="#303833"/>
-    <text x="110" y="510" fill="#9ba5a0" font-size="23">Java · Spring Boot · React · PostgreSQL · Python</text>
+
+  <g font-family="Segoe UI,sans-serif">
+    <text x="95" y="238" font-size="101" font-weight="800" letter-spacing="-3" fill="#f3f2ec">Sai Teja</text>
+    <text x="95" y="350" font-size="116" font-weight="800" letter-spacing="-4" fill="#e5cf7b">Adapa</text>
+    <text x="100" y="426" font-size="36" font-weight="600" fill="#f3f2ec">Full-Stack &amp; Backend Engineer</text>
   </g>
+  <path d="M100 486h494" stroke="#595548" />
+  <text x="100" y="539" font-family="Consolas,monospace" font-size="25" fill="#c7c4b8">saitejaadapa.me</text>
 </svg>
