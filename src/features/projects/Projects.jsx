@@ -30,7 +30,8 @@ const projects = [
       "Ultra-high-traffic flash-sale ticket booking platform engineered to eliminate double-bookings, database lock contention, and stateful bottlenecks.",
     tools: ["Java", "Concurrency", "Distributed", "Backend"],
     github: "https://github.com/Saidevhack/FlashGate",
-    demo: null,
+    demo: "https://flashgate.saitejaadapa.me/",
+    demoLabel: "Live Demo",
   },
   {
     id: "qwen3-8b-cyber-agent",
