@@ -44,7 +44,7 @@ const projects = [
       "Distributed PyTorch QLoRA fine-tuning across 2× Tesla T4 GPUs with 4-tier zero-leakage decontamination, achieving 80.28% curriculum-weighted F1.",
     tools: ["PyTorch", "QLoRA", "Hugging Face", "Qwen3-8B"],
     github: "https://github.com/Saidevhack/qwen3-8b-offensive-cyber-agent",
-    demo: "https://huggingface.co/saidevhack/qwen3-8b-offensive-cyber-agent-v3",
+    demo: "https://huggingface.co/Saidevhack/qwen3-8b-offensive-cyber-agent-v3",
     demoLabel: "Hugging Face",
   },
   {

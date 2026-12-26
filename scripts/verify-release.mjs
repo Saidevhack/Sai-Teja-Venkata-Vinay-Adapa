@@ -28,6 +28,9 @@ assert.ok(sitemapXml.includes("<loc>https://www.saitejaadapa.me/</loc>"), "sitem
 assert.ok(sitemapXml.includes("<lastmod>"), "sitemap.xml missing lastmod");
 const llmsTxt = await readFile("dist/llms.txt", "utf8");
 assert.ok(/^# /m.test(llmsTxt), "llms.txt must contain an H1 header");
+const ardJson = JSON.parse(await readFile("dist/.well-known/ard.json", "utf8"));
+assert.equal(ardJson.specVersion, "1.0", "ard.json specVersion must be 1.0");
+assert.ok(Array.isArray(ardJson.entries) && ardJson.entries.length > 0, "ard.json must contain entries");
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
 assert.equal(new Set(ids).size, ids.length, "Duplicate HTML IDs");
 for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(match[1]), `Missing anchor ${match[1]}`);

@@ -8,7 +8,7 @@
 - Handle: Saidevhack
 - GitHub: https://github.com/Saidevhack
 - LinkedIn: https://www.linkedin.com/in/saidevhack/
-- Hugging Face: https://huggingface.co/saidevhack
+- Hugging Face: https://huggingface.co/Saidevhack
 - LeetCode: https://leetcode.com/u/22A31A0525/
 - Email: teja90226@gmail.com
 
@@ -21,7 +21,7 @@
 ## Selected Projects
 - [IntelliAgents AutoAuth](https://github.com/IntelliAgents-AutoAuth/backend): Multi-agent healthcare prior authorization backend with LangGraph, FastAPI, ChromaDB RAG, and Python.
 - [FlashGate](https://github.com/Saidevhack/FlashGate): Ultra-high-traffic flash-sale ticket booking platform in Java with atomic inventory locking. Live: https://flashgate.saitejaadapa.me/
-- [Qwen3-8B Cyber Agent](https://github.com/Saidevhack/qwen3-8b-offensive-cyber-agent): Distributed PyTorch QLoRA fine-tuning across 2x Tesla T4 GPUs achieving 80.28% curriculum-weighted F1. Model: https://huggingface.co/saidevhack/qwen3-8b-offensive-cyber-agent-v3
+- [Qwen3-8B Cyber Agent](https://github.com/Saidevhack/qwen3-8b-offensive-cyber-agent): Distributed PyTorch QLoRA fine-tuning across 2x Tesla T4 GPUs achieving 80.28% curriculum-weighted F1. Model: https://huggingface.co/Saidevhack/qwen3-8b-offensive-cyber-agent-v3
 - [CodexAssistant](https://github.com/Saidevhack/codexAssistant): Agentic Python MCP tool gateway with dynamic BM25 tool discovery and OpenAI-compatible HTTP/SSE proxy.
 - [DevBridge IDE](https://github.com/Saidevhack/DevBridgeIde): Real-time collaborative code editor using Java 17, Spring Boot, WebSockets, and React. Live: https://dev-bridge-ide.vercel.app/
 - [CareerNexus](https://github.com/CareerNexus-Platform): Multi-repo campus recruitment platform using Spring Boot, PostgreSQL, Docker, and WebSockets. Live: https://carrernexus-c413a.web.app/
