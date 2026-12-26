@@ -27,7 +27,7 @@ export default function Footer() {
           <a
             href={profile.github}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="hover:text-accent-strong transition-colors"
           >
             GitHub<span className="sr-only"> (opens in a new tab)</span>
@@ -35,7 +35,7 @@ export default function Footer() {
           <a
             href={profile.linkedin}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="hover:text-accent-strong transition-colors"
           >
             LinkedIn<span className="sr-only"> (opens in a new tab)</span>
@@ -43,7 +43,7 @@ export default function Footer() {
           <a
             href={profile.huggingface}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="hover:text-accent-strong transition-colors"
           >
             Hugging Face<span className="sr-only"> (opens in a new tab)</span>
@@ -51,7 +51,7 @@ export default function Footer() {
           <a
             href={profile.leetcode}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="me noopener noreferrer"
             className="hover:text-accent-strong transition-colors"
           >
             LeetCode<span className="sr-only"> (opens in a new tab)</span>

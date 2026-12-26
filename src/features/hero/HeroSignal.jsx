@@ -37,8 +37,8 @@ function matchIntent(input) {
   }
   if (/resume|cv/.test(q)) {
     return {
-      reply: ["Click 'View resume' in the", "top navbar to open the PDF."],
-      section: null,
+      reply: ["Scroll to Contact to request", "or email teja90226@gmail."],
+      section: "contact",
     };
   }
   if (/home|top|up/.test(q)) {
@@ -174,6 +174,8 @@ export default function HeroSignal() {
         className="flex items-center gap-2 max-w-[26rem] mx-auto -mt-3 px-2 py-1.5 rounded-full border border-border-subtle bg-surface/90 backdrop-blur-md shadow-[0_8px_24px_rgba(0,0,0,0.22)] focus-within:border-accent transition-colors"
       >
         <input
+          id="hero-signal-input"
+          name="signal"
           type="text"
           value={input}
           onChange={(e) => setInput(e.target.value)}

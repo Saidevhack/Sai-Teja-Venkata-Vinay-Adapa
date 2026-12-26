@@ -18,6 +18,9 @@ const projects = [
     github: "https://github.com/IntelliAgents-AutoAuth/backend",
     demo: null,
     image: autoauthPreview,
+    imageWidth: 1280,
+    imageHeight: 801,
+    imageAlt: "IntelliAgents AutoAuth — multi-agent healthcare prior authorization backend preview",
   },
   {
     id: "flashgate",
@@ -72,6 +75,9 @@ const projects = [
     demo: "https://dev-bridge-ide.vercel.app/",
     demoLabel: "Live Demo",
     image: devbridgePreview,
+    imageWidth: 1280,
+    imageHeight: 603,
+    imageAlt: "DevBridge IDE — real-time collaborative code editor preview",
   },
   {
     id: "careernexus",
@@ -85,6 +91,9 @@ const projects = [
     demo: "https://carrernexus-c413a.web.app/",
     demoLabel: "Live Demo",
     image: careernexusPreview,
+    imageWidth: 1280,
+    imageHeight: 603,
+    imageAlt: "CareerNexus — campus recruitment and placement platform preview",
   },
 ];
 
@@ -113,6 +122,8 @@ export default function Projects() {
         {projects.map((project, idx) => (
           <motion.article
             key={project.id}
+            id={project.id}
+            aria-labelledby={`${project.id}-title`}
             initial={effectiveReduced ? false : { opacity: 0, y: 16 }}
             whileInView={effectiveReduced ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
@@ -125,7 +136,9 @@ export default function Projects() {
                 <>
                   <img
                     src={project.image}
-                    alt={`${project.title} preview`}
+                    alt={project.imageAlt}
+                    width={project.imageWidth}
+                    height={project.imageHeight}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -168,7 +181,10 @@ export default function Projects() {
             {/* Content body */}
             <div className="flex flex-col flex-1 justify-between p-5">
               <div>
-                <h3 className="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-text">
+                <h3
+                  id={`${project.id}-title`}
+                  className="m-0 text-[1.12rem] font-bold tracking-[-0.02em] text-text"
+                >
                   {project.title}
                 </h3>
                 <p className="mt-2 mb-0 text-copy text-[0.87rem] leading-[1.55]">

@@ -35,9 +35,9 @@ export default function Experience() {
               <div className="grid place-items-center w-[4.25rem] h-[4.25rem] overflow-hidden rounded-2xl border border-border-subtle/40 bg-white p-2 shadow-sm transition-transform duration-200 group-hover:scale-105">
                 <img
                   src={supercommandsLogo}
-                  alt="SuperCommands"
+                  alt="SuperCommands logo"
                   width="56"
-                  height="56"
+                  height="45"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-contain"

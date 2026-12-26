@@ -53,6 +53,9 @@ export default function About() {
           <p className="m-0 max-w-[58ch] text-text text-[clamp(1.12rem,1.9vw,1.34rem)] font-semibold leading-[1.45] tracking-[-0.015em] text-balance">
             I focus on designing reliable backend systems and full-stack software, extending them with practical AI workflows where they add real value.
           </p>
+          <p className="m-0 max-w-[62ch] text-copy text-[0.94rem] leading-[1.65]">
+            I&apos;m Sai Teja Venkata Vinay Adapa — also known online as Sai Adapa and Saidevhack — a 2026 Computer Science graduate from Kakinada building resilient APIs, developer tooling, and agentic workflows.
+          </p>
 
           <div className="grid gap-4">
             {focusAreas.map((area) => (

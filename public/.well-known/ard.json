@@ -5,7 +5,7 @@
     {
       "identifier": "urn:air:saitejaadapa.me:profile:llms-txt",
       "displayName": "Sai Teja Adapa — Portfolio Summary (llms.txt)",
-      "type": "text/markdown",
+      "type": "text/markdown; profile=\"urn:air:agent-skills\"",
       "url": "https://www.saitejaadapa.me/llms.txt",
       "description": "Concise machine-readable profile of Sai Teja Adapa (Sai Teja Venkata Vinay Adapa), Full-Stack & Backend Engineer, including experience at SuperCommands, education at Pragati Engineering College, verified profile links, and selected projects.",
       "representativeQueries": [
@@ -13,18 +13,6 @@
         "What projects has Sai Teja Venkata Vinay Adapa built?",
         "How can I contact Sai Teja Adapa?",
         "What is Sai Teja Adapa's experience and tech stack?"
-      ]
-    },
-    {
-      "identifier": "urn:air:saitejaadapa.me:profile:portfolio",
-      "displayName": "Sai Teja Adapa — Portfolio Website",
-      "type": "text/html",
-      "url": "https://www.saitejaadapa.me/",
-      "description": "Canonical portfolio website for Sai Teja Adapa (Saidevhack) with structured JSON-LD Schema.org data covering Person, WebSite, ProfilePage, and Selected Projects.",
-      "representativeQueries": [
-        "Show Sai Teja Adapa's software engineering portfolio",
-        "Find Sai Teja Adapa's GitHub, LinkedIn, and Hugging Face profiles",
-        "What backend and AI workflow projects are featured by Saidevhack?"
       ]
     }
   ]

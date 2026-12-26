@@ -27,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-Vite serves the app under `/Sai-Teja-Venkata-Vinay-Adapa/`.
+Production is deployed at [https://www.saitejaadapa.me/](https://www.saitejaadapa.me/).
 
 ## Checks & Production Build
 
