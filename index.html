@@ -41,21 +41,110 @@
         "@graph": [
           {
             "@type": "WebSite",
+            "@id": "https://www.saitejaadapa.me/#website",
             "name": "Sai Teja Adapa",
-            "url": "https://www.saitejaadapa.me/"
+            "url": "https://www.saitejaadapa.me/",
+            "publisher": { "@id": "https://www.saitejaadapa.me/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://www.saitejaadapa.me/#profile",
+            "url": "https://www.saitejaadapa.me/",
+            "name": "Sai Teja Adapa | Full-Stack & Backend Engineer",
+            "isPartOf": { "@id": "https://www.saitejaadapa.me/#website" },
+            "mainEntity": { "@id": "https://www.saitejaadapa.me/#person" }
           },
           {
             "@type": "Person",
+            "@id": "https://www.saitejaadapa.me/#person",
             "name": "Sai Teja Adapa",
-            "alternateName": "Sai Teja Venkata Vinay Adapa",
+            "alternateName": [
+              "Sai Teja Venkata Vinay Adapa",
+              "Sai Teja Venkata",
+              "Sai Adapa",
+              "Sai Teja",
+              "Saidevhack"
+            ],
             "jobTitle": "Full-Stack & Backend Engineer",
+            "description": "Full-Stack & Backend Engineer building reliable backend systems, full-stack applications, and AI workflows with Java, Spring Boot, React, PostgreSQL, and Python.",
             "url": "https://www.saitejaadapa.me/",
             "image": "https://www.saitejaadapa.me/portfolio-share.jpg",
+            "email": "mailto:teja90226@gmail.com",
+            "homeLocation": {
+              "@type": "Place",
+              "name": "Kakinada, Andhra Pradesh, India"
+            },
+            "worksFor": {
+              "@type": "Organization",
+              "name": "SuperCommands",
+              "url": "https://supercommands.com/"
+            },
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Pragati Engineering College"
+            },
+            "knowsAbout": [
+              "Java",
+              "Spring Boot",
+              "React",
+              "PostgreSQL",
+              "Python",
+              "FastAPI",
+              "LangGraph",
+              "ChromaDB",
+              "WebSockets",
+              "PyTorch",
+              "QLoRA",
+              "Model Context Protocol"
+            ],
             "sameAs": [
               "https://www.linkedin.com/in/saidevhack/",
               "https://github.com/Saidevhack",
               "https://huggingface.co/saidevhack",
-              "https://leetcode.com/22A31A0525/"
+              "https://leetcode.com/u/22A31A0525/"
+            ]
+          },
+          {
+            "@type": "ItemList",
+            "@id": "https://www.saitejaadapa.me/#projects-list",
+            "name": "Selected Projects",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "IntelliAgents AutoAuth",
+                "url": "https://github.com/IntelliAgents-AutoAuth/backend"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "FlashGate",
+                "url": "https://flashgate.saitejaadapa.me/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Qwen3-8B Cyber Agent",
+                "url": "https://huggingface.co/saidevhack/qwen3-8b-offensive-cyber-agent-v3"
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
+                "name": "CodexAssistant",
+                "url": "https://github.com/Saidevhack/codexAssistant"
+              },
+              {
+                "@type": "ListItem",
+                "position": 5,
+                "name": "DevBridge IDE",
+                "url": "https://dev-bridge-ide.vercel.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 6,
+                "name": "CareerNexus",
+                "url": "https://carrernexus-c413a.web.app/"
+              }
             ]
           }
         ]

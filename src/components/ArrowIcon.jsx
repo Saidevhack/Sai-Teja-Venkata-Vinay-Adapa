@@ -1,6 +1,6 @@
 import { optionalString } from "./prop-validation";
 
-const rotations = { right: 0, up: -90, diagonal: -45 };
+const rotations = { right: 0, down: 90, up: -90, diagonal: -45 };
 
 export default function ArrowIcon({ direction = "right" }) {
   return (

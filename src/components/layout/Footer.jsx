@@ -40,6 +40,22 @@ export default function Footer() {
           >
             LinkedIn<span className="sr-only"> (opens in a new tab)</span>
           </a>
+          <a
+            href={profile.huggingface}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-accent-strong transition-colors"
+          >
+            Hugging Face<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <a
+            href={profile.leetcode}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-accent-strong transition-colors"
+          >
+            LeetCode<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </nav>
 
         <a
