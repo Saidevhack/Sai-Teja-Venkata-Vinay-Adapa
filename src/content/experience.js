@@ -3,7 +3,8 @@ export const experience = [
     id: "supercommands",
     company: "SuperCommands",
     role: "Software Developer",
-    date: "Started November 2025",
+    date: "Nov 2025 – Nov 2026",
+    duration: "1 year",
     tools: ["React", "JavaScript", "Chrome APIs"],
     contributions: [
       {

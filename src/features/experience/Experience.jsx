@@ -52,9 +52,11 @@ export default function Experience() {
 
             <div className="flex flex-col items-center gap-1">
               <span className="inline-flex items-center px-3 py-1 rounded-full border border-border-subtle bg-raised text-copy font-mono text-[0.74rem]">
-                Nov 2025 &ndash; Nov 2026
+                {entry.date}
               </span>
-              <span className="text-[0.76rem] text-muted">1 year</span>
+              {entry.duration && (
+                <span className="text-[0.76rem] text-muted">{entry.duration}</span>
+              )}
             </div>
           </aside>
 
