@@ -7,5 +7,5 @@ import react from '@vitejs/plugin-react-swc'
 export default defineConfig({
   plugins: [tailwindcss(), react()],
   base: process.env.VERCEL ? "/" : "/Sai-Teja-Venkata-Vinay-Adapa/",
-  build: { manifest: true }
+  build: { manifest: true, assetsInlineLimit: 0 }
 })

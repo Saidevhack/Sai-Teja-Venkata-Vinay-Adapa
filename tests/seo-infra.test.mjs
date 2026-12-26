@@ -37,8 +37,10 @@ test("public/.well-known/ard.json uses valid standard discovery media types", as
 
 test("index.html noscript includes identity summary and verified profile links", async () => {
   const html = await readFile("index.html", "utf8");
-  const noscriptMatch = html.match(/<noscript>([\s\S]*?)<\/noscript>/i);
-  assert.ok(noscriptMatch, "index.html must include a <noscript> block");
+  const bodyMatch = html.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+  assert.ok(bodyMatch, "index.html must include a <body>");
+  const noscriptMatch = bodyMatch[1].match(/<noscript>([\s\S]*?)<\/noscript>/i);
+  assert.ok(noscriptMatch, "index.html body must include a <noscript> block");
   const noscript = noscriptMatch[1];
   for (const expected of [
     "Sai Teja Adapa",

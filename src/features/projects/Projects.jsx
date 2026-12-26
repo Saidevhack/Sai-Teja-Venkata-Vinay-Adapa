@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import ArrowIcon from "../../components/ArrowIcon";
-import autoauthPreview from "../../assets/project-autoauth.png";
-import careernexusPreview from "../../assets/project-careernexus.png";
-import devbridgePreview from "../../assets/project-devbridge.png";
+import autoauthPreview from "../../assets/project-autoauth.webp";
+import careernexusPreview from "../../assets/project-careernexus.webp";
+import devbridgePreview from "../../assets/project-devbridge.webp";
 import { useMotionPreferences } from "../../motion/motion-context";
 import Reveal from "../../motion/Reveal";
 
@@ -18,8 +18,8 @@ const projects = [
     github: "https://github.com/IntelliAgents-AutoAuth/backend",
     demo: null,
     image: autoauthPreview,
-    imageWidth: 1280,
-    imageHeight: 801,
+    imageWidth: 700,
+    imageHeight: 438,
     imageAlt: "IntelliAgents AutoAuth — multi-agent healthcare prior authorization backend preview",
   },
   {
@@ -75,8 +75,8 @@ const projects = [
     demo: "https://dev-bridge-ide.vercel.app/",
     demoLabel: "Live Demo",
     image: devbridgePreview,
-    imageWidth: 1280,
-    imageHeight: 603,
+    imageWidth: 828,
+    imageHeight: 390,
     imageAlt: "DevBridge IDE — real-time collaborative code editor preview",
   },
   {
@@ -91,8 +91,8 @@ const projects = [
     demo: "https://carrernexus-c413a.web.app/",
     demoLabel: "Live Demo",
     image: careernexusPreview,
-    imageWidth: 1280,
-    imageHeight: 603,
+    imageWidth: 828,
+    imageHeight: 390,
     imageAlt: "CareerNexus — campus recruitment and placement platform preview",
   },
 ];

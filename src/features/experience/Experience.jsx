@@ -1,5 +1,5 @@
 import ArrowIcon from "../../components/ArrowIcon";
-import supercommandsLogo from "../../assets/supercommands-logo.png";
+import supercommandsLogo from "../../assets/supercommands-logo.webp";
 import { experience } from "../../content/experience";
 import Reveal from "../../motion/Reveal";
 
